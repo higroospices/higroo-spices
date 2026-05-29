@@ -18,3 +18,21 @@ id = "OCoY9YKlUNBXE6CPVHziy"
 uri = "file://attached_assets/generated_images/luxury_spice_brand_hero_5dc8.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "BWF907Dan67xW_2OQ6QPx"
+uri = "file://artifacts/higroo-spices/src/assets/generated_images/packaging_cardamom_jar.png"
+type = "image"
+title = "cardamom jar packaging mockup"
+
+[[generated]]
+id = "F2gg6meyt8lTmUQPGkrtQ"
+uri = "file://artifacts/higroo-spices/src/assets/generated_images/packaging_pepper_pouch.png"
+type = "image"
+title = "black pepper pouch packaging mockup"
+
+[[generated]]
+id = "l5VokMUZVbNtsei3uIJsP"
+uri = "file://artifacts/higroo-spices/src/assets/generated_images/packaging_collection_tins.png"
+type = "image"
+title = "spice tin collection packaging mockup"

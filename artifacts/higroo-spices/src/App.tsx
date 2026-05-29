@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "@/context/CartContext";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { WhatsAppBubble } from "@/components/WhatsAppBubble";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Wholesale from "@/pages/Wholesale";
@@ -32,6 +33,7 @@ function App() {
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <Router />
             <CartDrawer />
+            <WhatsAppBubble />
           </WouterRouter>
           <Toaster />
         </CartProvider>
