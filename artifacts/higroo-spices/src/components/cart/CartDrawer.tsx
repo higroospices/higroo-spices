@@ -12,6 +12,16 @@ import {
 import { useToast } from "@/hooks/use-toast";
 
 const fmt = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+const WHATSAPP_NUMBER = "919562286869";
+
+function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.853L.057 23.571a.5.5 0 0 0 .612.612l5.718-1.471A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.944 9.944 0 0 1-5.065-1.381l-.363-.214-3.765.968.999-3.643-.234-.375A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+    </svg>
+  );
+}
 
 export function CartDrawer() {
   const {
@@ -72,6 +82,22 @@ export function CartDrawer() {
       setCouponState("idle");
       setCouponMessage("");
     }
+  };
+
+  const openWhatsApp = () => {
+    const lines: string[] = ["Hi HIGROO SPICES! 🌿 I'd like to place an order:\n"];
+    items.forEach((item) => {
+      lines.push(`• ${item.name} ×${item.quantity} — ${fmt(item.price * item.quantity)}`);
+    });
+    lines.push("");
+    if (discountAmount > 0) {
+      lines.push(`Subtotal: ${fmt(subtotal)}`);
+      lines.push(`Discount (${appliedCoupon?.code}): -${fmt(discountAmount)}`);
+    }
+    lines.push(`*Total: ${fmt(totalPrice)}*`);
+    lines.push("\nPlease confirm availability and share payment details. Thank you!");
+    const message = encodeURIComponent(lines.join("\n"));
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -296,6 +322,13 @@ export function CartDrawer() {
                   className="w-full py-4 bg-secondary text-background uppercase tracking-widest text-sm font-medium hover:bg-secondary/90 transition-colors"
                 >
                   Proceed to Checkout
+                </button>
+                <button
+                  onClick={openWhatsApp}
+                  className="w-full py-4 flex items-center justify-center gap-2.5 bg-[#25D366] text-white text-sm font-medium hover:bg-[#20bc5a] transition-colors"
+                >
+                  <WhatsAppIcon className="w-5 h-5" />
+                  Order via WhatsApp
                 </button>
                 <button
                   onClick={() => { setCartOpen(false); navigate("/orders"); }}
