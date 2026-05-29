@@ -9,27 +9,50 @@ export interface CartItem {
   image: string;
 }
 
+export interface Coupon {
+  code: string;
+  type: "percent" | "fixed";
+  value: number;
+  label: string;
+}
+
 export interface Order {
   id: string;
   date: string;
   items: CartItem[];
+  subtotal: number;
+  discount: number;
   total: number;
+  coupon: Coupon | null;
   status: "confirmed" | "processing" | "shipped" | "delivered";
   customerName: string;
   customerEmail: string;
 }
 
+const VALID_COUPONS: Record<string, Coupon> = {
+  HIGROO10:    { code: "HIGROO10",    type: "percent", value: 10, label: "10% off your order" },
+  WELCOME5:    { code: "WELCOME5",    type: "fixed",   value: 5,  label: "$5 off for new customers" },
+  WHOLESALE15: { code: "WHOLESALE15", type: "percent", value: 15, label: "15% off for trade partners" },
+  SPICE20:     { code: "SPICE20",     type: "percent", value: 20, label: "20% seasonal discount" },
+  BULK50:      { code: "BULK50",      type: "fixed",   value: 50, label: "$50 off bulk orders" },
+};
+
 interface CartContextType {
   items: CartItem[];
   orders: Order[];
   cartOpen: boolean;
+  appliedCoupon: Coupon | null;
   setCartOpen: (open: boolean) => void;
-  addItem: (item: Omit<CartItem, "quantity">) => void;
+  addItem: (item: Omit<CartItem, "quantity">, qty?: number) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
+  applyCoupon: (code: string) => { success: boolean; message: string };
+  removeCoupon: () => void;
   placeOrder: (customerName: string, customerEmail: string) => Order;
   totalItems: number;
+  subtotal: number;
+  discountAmount: number;
   totalPrice: number;
 }
 
@@ -55,6 +78,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   });
 
   const [cartOpen, setCartOpen] = useState(false);
+  const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
 
   useEffect(() => {
     localStorage.setItem("higroo-cart", JSON.stringify(items));
@@ -92,26 +116,59 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItems([]);
   }, []);
 
+  const applyCoupon = useCallback((code: string): { success: boolean; message: string } => {
+    const upper = code.trim().toUpperCase();
+    const coupon = VALID_COUPONS[upper];
+    if (!coupon) {
+      return { success: false, message: "Invalid coupon code. Please check and try again." };
+    }
+    setAppliedCoupon(coupon);
+    return { success: true, message: coupon.label };
+  }, []);
+
+  const removeCoupon = useCallback(() => {
+    setAppliedCoupon(null);
+  }, []);
+
+  const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+
+  const discountAmount = appliedCoupon
+    ? appliedCoupon.type === "percent"
+      ? Math.min(subtotal, (subtotal * appliedCoupon.value) / 100)
+      : Math.min(subtotal, appliedCoupon.value)
+    : 0;
+
+  const totalPrice = Math.max(0, subtotal - discountAmount);
+
   const placeOrder = useCallback(
     (customerName: string, customerEmail: string): Order => {
+      const sub = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+      const disc = appliedCoupon
+        ? appliedCoupon.type === "percent"
+          ? Math.min(sub, (sub * appliedCoupon.value) / 100)
+          : Math.min(sub, appliedCoupon.value)
+        : 0;
       const order: Order = {
         id: `HIG-${Date.now().toString(36).toUpperCase()}`,
         date: new Date().toISOString(),
         items: [...items],
-        total: items.reduce((sum, i) => sum + i.price * i.quantity, 0),
+        subtotal: sub,
+        discount: disc,
+        total: Math.max(0, sub - disc),
+        coupon: appliedCoupon,
         status: "confirmed",
         customerName,
         customerEmail,
       };
       setOrders((prev) => [order, ...prev]);
       setItems([]);
+      setAppliedCoupon(null);
       return order;
     },
-    [items]
+    [items, appliedCoupon]
   );
 
   const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
-  const totalPrice = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
 
   return (
     <CartContext.Provider
@@ -119,13 +176,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
         items,
         orders,
         cartOpen,
+        appliedCoupon,
         setCartOpen,
         addItem,
         removeItem,
         updateQuantity,
         clearCart,
+        applyCoupon,
+        removeCoupon,
         placeOrder,
         totalItems,
+        subtotal,
+        discountAmount,
         totalPrice,
       }}
     >
