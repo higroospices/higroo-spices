@@ -1,10 +1,13 @@
 import { Link, useLocation } from "wouter";
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import { ShoppingBag } from "lucide-react";
+import { useCart } from "@/context/CartContext";
 
 export function Navbar() {
   const [location] = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
+  const { totalItems, setCartOpen } = useCart();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +21,7 @@ export function Navbar() {
     { href: "/", label: "Home" },
     { href: "/retail", label: "Retail Shop" },
     { href: "/wholesale", label: "Wholesale" },
+    { href: "/orders", label: "My Orders" },
   ];
 
   return (
@@ -51,6 +55,23 @@ export function Navbar() {
           >
             Inquire Bulk
           </Link>
+          <button
+            onClick={() => setCartOpen(true)}
+            className="relative p-2 text-foreground/80 hover:text-secondary transition-colors"
+            aria-label="Open cart"
+          >
+            <ShoppingBag className="w-5 h-5" />
+            {totalItems > 0 && (
+              <motion.span
+                key={totalItems}
+                initial={{ scale: 0.5, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="absolute -top-1 -right-1 w-4 h-4 bg-secondary text-background text-[10px] font-bold rounded-full flex items-center justify-center"
+              >
+                {totalItems > 9 ? "9+" : totalItems}
+              </motion.span>
+            )}
+          </button>
         </nav>
       </div>
     </motion.header>

@@ -2,10 +2,13 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { CartProvider } from "@/context/CartContext";
+import { CartDrawer } from "@/components/cart/CartDrawer";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Wholesale from "@/pages/Wholesale";
 import Retail from "@/pages/Retail";
+import Orders from "@/pages/Orders";
 
 const queryClient = new QueryClient();
 
@@ -15,6 +18,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/wholesale" component={Wholesale} />
       <Route path="/retail" component={Retail} />
+      <Route path="/orders" component={Orders} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -24,10 +28,13 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
+        <CartProvider>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Router />
+            <CartDrawer />
+          </WouterRouter>
+          <Toaster />
+        </CartProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );
