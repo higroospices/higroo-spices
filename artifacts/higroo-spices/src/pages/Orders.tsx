@@ -2,8 +2,10 @@ import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { useCart } from "@/context/CartContext";
-import { Package, CheckCircle, Truck, Clock, ShoppingBag } from "lucide-react";
+import { Package, CheckCircle, Truck, Clock, ShoppingBag, Tag } from "lucide-react";
 import { useLocation } from "wouter";
+
+const fmt = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 const STATUS_CONFIG = {
   confirmed: { label: "Order Confirmed", icon: CheckCircle, color: "text-secondary" },
@@ -30,20 +32,10 @@ export default function Orders() {
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-secondary font-sans uppercase tracking-[0.3em] text-sm mb-6">
             Account
           </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="font-serif text-4xl md:text-5xl mb-6"
-          >
+          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="font-serif text-4xl md:text-5xl mb-6">
             Order History
           </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="text-muted-foreground"
-          >
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="text-muted-foreground">
             A record of all your HIGROO SPICES purchases.
           </motion.p>
         </div>
@@ -80,21 +72,14 @@ export default function Orders() {
                 const statusCfg = STATUS_CONFIG[order.status];
                 const StatusIcon = statusCfg.icon;
                 return (
-                  <motion.div
-                    key={order.id}
-                    variants={fadeInUp}
-                    className="border border-border bg-card"
-                  >
+                  <motion.div key={order.id} variants={fadeInUp} className="border border-border bg-card">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-5 border-b border-border">
                       <div>
                         <p className="font-serif text-lg">{order.id}</p>
                         <p className="text-muted-foreground text-sm mt-1">
                           {new Date(order.date).toLocaleDateString("en-IN", {
-                            year: "numeric",
-                            month: "long",
-                            day: "numeric",
-                            hour: "2-digit",
-                            minute: "2-digit",
+                            year: "numeric", month: "long", day: "numeric",
+                            hour: "2-digit", minute: "2-digit",
                           })}
                         </p>
                       </div>
@@ -110,23 +95,36 @@ export default function Orders() {
                       <div className="space-y-3">
                         {order.items.map((item) => (
                           <div key={item.id} className="flex items-center gap-4">
-                            <img
-                              src={item.image}
-                              alt={item.name}
-                              className="w-14 h-14 object-cover flex-shrink-0"
-                            />
+                            <img src={item.image} alt={item.name} className="w-14 h-14 object-cover flex-shrink-0" />
                             <div className="flex-1 min-w-0">
                               <p className="text-sm font-medium leading-snug">{item.name}</p>
                               <p className="text-muted-foreground text-xs mt-0.5">
-                                Qty: {item.quantity} &times; ${item.price.toFixed(2)} / {item.unit}
+                                Qty: {item.quantity} &times; {fmt(item.price)} / {item.unit}
                               </p>
                             </div>
                             <span className="text-secondary text-sm font-medium">
-                              ${(item.price * item.quantity).toFixed(2)}
+                              {fmt(item.price * item.quantity)}
                             </span>
                           </div>
                         ))}
                       </div>
+
+                      {/* Discount row if coupon was applied */}
+                      {order.discount > 0 && (
+                        <div className="border-t border-border pt-3 space-y-1.5">
+                          <div className="flex justify-between text-sm text-muted-foreground">
+                            <span>Subtotal</span>
+                            <span>{fmt(order.subtotal)}</span>
+                          </div>
+                          <div className="flex justify-between text-sm text-green-400">
+                            <span className="flex items-center gap-1">
+                              <Tag className="w-3 h-3" />
+                              {order.coupon?.code ?? "Discount"}
+                            </span>
+                            <span>−{fmt(order.discount)}</span>
+                          </div>
+                        </div>
+                      )}
 
                       <div className="border-t border-border pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="text-sm text-muted-foreground">
@@ -135,11 +133,12 @@ export default function Orders() {
                           <span> &bull; </span>
                           <span>{order.customerEmail}</span>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-baseline gap-2">
                           <span className="text-muted-foreground text-sm">Total:</span>
-                          <span className="font-serif text-lg text-secondary">
-                            ${order.total.toFixed(2)}
-                          </span>
+                          {order.discount > 0 && (
+                            <span className="text-muted-foreground line-through text-sm">{fmt(order.subtotal)}</span>
+                          )}
+                          <span className="font-serif text-lg text-secondary">{fmt(order.total)}</span>
                         </div>
                       </div>
                     </div>

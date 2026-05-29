@@ -30,11 +30,11 @@ export interface Order {
 }
 
 const VALID_COUPONS: Record<string, Coupon> = {
-  HIGROO10:    { code: "HIGROO10",    type: "percent", value: 10, label: "10% off your order" },
-  WELCOME5:    { code: "WELCOME5",    type: "fixed",   value: 5,  label: "$5 off for new customers" },
-  WHOLESALE15: { code: "WHOLESALE15", type: "percent", value: 15, label: "15% off for trade partners" },
-  SPICE20:     { code: "SPICE20",     type: "percent", value: 20, label: "20% seasonal discount" },
-  BULK50:      { code: "BULK50",      type: "fixed",   value: 50, label: "$50 off bulk orders" },
+  HIGROO10:    { code: "HIGROO10",    type: "percent", value: 10,   label: "10% off your order" },
+  WELCOME5:    { code: "WELCOME5",    type: "fixed",   value: 500,  label: "₹500 off for new customers" },
+  WHOLESALE15: { code: "WHOLESALE15", type: "percent", value: 15,   label: "15% off for trade partners" },
+  SPICE20:     { code: "SPICE20",     type: "percent", value: 20,   label: "20% seasonal discount" },
+  BULK50:      { code: "BULK50",      type: "fixed",   value: 4000, label: "₹4,000 off bulk orders" },
 };
 
 interface CartContextType {

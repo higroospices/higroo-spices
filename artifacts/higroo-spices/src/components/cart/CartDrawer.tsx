@@ -11,6 +11,8 @@ import {
 } from "@/components/ui/sheet";
 import { useToast } from "@/hooks/use-toast";
 
+const fmt = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
 export function CartDrawer() {
   const {
     items, cartOpen, setCartOpen, removeItem, updateQuantity,
@@ -131,7 +133,7 @@ export function CartDrawer() {
                         <div className="flex-1 min-w-0">
                           <p className="font-serif text-sm leading-snug mb-1">{item.name}</p>
                           <p className="text-secondary text-xs tracking-wider mb-3">
-                            ${item.price.toFixed(2)} / {item.unit}
+                            {fmt(item.price)} / {item.unit}
                           </p>
                           <div className="flex items-center justify-between">
                             <div className="flex items-center border border-border">
@@ -151,7 +153,7 @@ export function CartDrawer() {
                             </div>
                             <div className="flex items-center gap-3">
                               <span className="text-sm font-medium text-secondary">
-                                ${(item.price * item.quantity).toFixed(2)}
+                                {fmt(item.price * item.quantity)}
                               </span>
                               <button
                                 onClick={() => removeItem(item.id)}
@@ -260,7 +262,7 @@ export function CartDrawer() {
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-sm text-muted-foreground">
                     <span className="uppercase tracking-widest text-xs">Subtotal</span>
-                    <span>${subtotal.toFixed(2)}</span>
+                    <span>{fmt(subtotal)}</span>
                   </div>
                   <AnimatePresence>
                     {discountAmount > 0 && (
@@ -274,7 +276,7 @@ export function CartDrawer() {
                           <Tag className="w-3 h-3" />
                           Discount ({appliedCoupon?.code})
                         </span>
-                        <span>−${discountAmount.toFixed(2)}</span>
+                        <span>−{fmt(discountAmount)}</span>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -282,9 +284,9 @@ export function CartDrawer() {
                     <span className="text-muted-foreground text-xs uppercase tracking-widest">Total</span>
                     <div className="flex items-baseline gap-2">
                       {discountAmount > 0 && (
-                        <span className="text-muted-foreground line-through text-sm">${subtotal.toFixed(2)}</span>
+                        <span className="text-muted-foreground line-through text-sm">{fmt(subtotal)}</span>
                       )}
-                      <span className="font-serif text-xl text-secondary">${totalPrice.toFixed(2)}</span>
+                      <span className="font-serif text-xl text-secondary">{fmt(totalPrice)}</span>
                     </div>
                   </div>
                 </div>
@@ -312,26 +314,26 @@ export function CartDrawer() {
                 {items.map((item) => (
                   <div key={item.id} className="flex justify-between text-sm">
                     <span className="text-muted-foreground">{item.name} ×{item.quantity}</span>
-                    <span className="text-secondary">${(item.price * item.quantity).toFixed(2)}</span>
+                    <span className="text-secondary">{fmt(item.price * item.quantity)}</span>
                   </div>
                 ))}
                 {discountAmount > 0 && (
                   <>
                     <div className="flex justify-between text-sm text-muted-foreground">
                       <span>Subtotal</span>
-                      <span>${subtotal.toFixed(2)}</span>
+                      <span>{fmt(subtotal)}</span>
                     </div>
                     <div className="flex justify-between text-sm text-green-400">
                       <span className="flex items-center gap-1">
                         <Tag className="w-3 h-3" /> {appliedCoupon?.code}
                       </span>
-                      <span>−${discountAmount.toFixed(2)}</span>
+                      <span>−{fmt(discountAmount)}</span>
                     </div>
                   </>
                 )}
                 <div className="border-t border-border pt-2 flex justify-between font-medium">
                   <span>Total</span>
-                  <span className="text-secondary">${totalPrice.toFixed(2)}</span>
+                  <span className="text-secondary">{fmt(totalPrice)}</span>
                 </div>
               </div>
 
