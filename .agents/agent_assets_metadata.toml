@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "ry4oItKk0N9p22_XHkkCe"
+uri = "file://attached_assets/generated_images/green_cardamom_pods_and_291e.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "23hFKXIlGNtqe0XF1gAfN"
+uri = "file://attached_assets/generated_images/black_pepper_corns_and_e6d5.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "OCoY9YKlUNBXE6CPVHziy"
+uri = "file://attached_assets/generated_images/luxury_spice_brand_hero_5dc8.png"
+type = "image"
+title = "generated_image"

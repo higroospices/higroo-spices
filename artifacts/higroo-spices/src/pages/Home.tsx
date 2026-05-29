@@ -1,0 +1,184 @@
+import { motion } from "framer-motion";
+import { Link } from "wouter";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { Button } from "@/components/ui/button";
+import heroImg from "@assets/generated_images/luxury_spice_brand_hero_5dc8.png";
+import cardamomImg from "@assets/generated_images/green_cardamom_pods_and_291e.png";
+import pepperImg from "@assets/generated_images/black_pepper_corns_and_e6d5.png";
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
+};
+
+export default function Home() {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+
+      {/* Hero Section */}
+      <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img src={heroImg} alt="Luxury Spices" className="w-full h-full object-cover opacity-60 mix-blend-overlay" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/30" />
+        </div>
+        
+        <div className="container relative z-10 px-6 text-center mt-20">
+          <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="max-w-4xl mx-auto">
+            <motion.p variants={fadeInUp} className="text-secondary font-sans uppercase tracking-[0.3em] text-sm mb-6">
+              Heritage-Driven Quality
+            </motion.p>
+            <motion.h1 variants={fadeInUp} className="font-serif text-5xl md:text-7xl lg:text-8xl leading-tight mb-8">
+              The Essence of <br />
+              <span className="text-secondary italic">True Kerala</span>
+            </motion.h1>
+            <motion.p variants={fadeInUp} className="text-lg md:text-xl text-foreground/80 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+              Premium hand-picked green cardamom and sharp Malabar black pepper. Sourced directly from the lush estates of India for those who demand uncompromising authenticity.
+            </motion.p>
+            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <Link href="/retail" className="w-full sm:w-auto px-8 py-4 bg-secondary text-secondary-foreground font-medium uppercase tracking-widest text-sm hover:bg-secondary/90 transition-colors text-center">
+                Shop Retail
+              </Link>
+              <Link href="/wholesale" className="w-full sm:w-auto px-8 py-4 border border-secondary text-secondary font-medium uppercase tracking-widest text-sm hover:bg-secondary hover:text-secondary-foreground transition-colors text-center">
+                Wholesale Inquiry
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Trust Badges */}
+      <section className="py-20 bg-card border-y border-border">
+        <div className="container px-6 mx-auto">
+          <motion.div 
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}
+            className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center divide-y md:divide-y-0 md:divide-x divide-border"
+          >
+            <motion.div variants={fadeInUp} className="pt-8 md:pt-0">
+              <h3 className="font-serif text-xl text-secondary mb-4">Origin Guaranteed</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">Sourced exclusively from heritage estates in Kerala, ensuring the truest flavor profile.</p>
+            </motion.div>
+            <motion.div variants={fadeInUp} className="pt-8 md:pt-0">
+              <h3 className="font-serif text-xl text-secondary mb-4">Unmatched Purity</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">Hand-sorted and naturally processed without additives. 100% natural spices.</p>
+            </motion.div>
+            <motion.div variants={fadeInUp} className="pt-8 md:pt-0">
+              <h3 className="font-serif text-xl text-secondary mb-4">Chef Approved</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">Trusted by luxury kitchens and bulk restaurants for consistent, bold aromas.</p>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Featured Products */}
+      <section className="py-32">
+        <div className="container px-6 mx-auto">
+          <motion.div 
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
+            className="text-center mb-20"
+          >
+            <h2 className="font-serif text-4xl md:text-5xl mb-6">Our Signature Selection</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">The foundation of our collection. We focus on doing two things exceptionally well.</p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            {/* Cardamom */}
+            <motion.div 
+              initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
+              className="group cursor-pointer"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden mb-8">
+                <img src={cardamomImg} alt="Green Cardamom" className="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
+              </div>
+              <h3 className="font-serif text-3xl mb-4">Premium Green Cardamom</h3>
+              <p className="text-muted-foreground mb-6 leading-relaxed">Bold, deeply aromatic pods bursting with essential oils. Hand-picked for the perfect green hue and size.</p>
+              <Link href="/retail" className="inline-block uppercase tracking-widest text-sm text-secondary border-b border-secondary pb-1 hover:text-white hover:border-white transition-colors">
+                Explore Cardamom
+              </Link>
+            </motion.div>
+
+            {/* Black Pepper */}
+            <motion.div 
+              initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
+              className="group cursor-pointer lg:mt-24"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden mb-8">
+                <img src={pepperImg} alt="Black Pepper" className="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
+              </div>
+              <h3 className="font-serif text-3xl mb-4">Malabar Black Pepper</h3>
+              <p className="text-muted-foreground mb-6 leading-relaxed">Sharp, penetrating heat with complex woody notes. Cultivated in the high ranges for maximum potency.</p>
+              <Link href="/retail" className="inline-block uppercase tracking-widest text-sm text-secondary border-b border-secondary pb-1 hover:text-white hover:border-white transition-colors">
+                Explore Pepper
+              </Link>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Split Path CTA */}
+      <section className="py-0">
+        <div className="grid grid-cols-1 md:grid-cols-2">
+          <div className="bg-primary px-8 py-32 flex flex-col items-center text-center justify-center relative overflow-hidden group">
+            <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors z-0" />
+            <div className="relative z-10 max-w-md">
+              <h2 className="font-serif text-4xl text-primary-foreground mb-6">For the Kitchen</h2>
+              <p className="text-primary-foreground/80 mb-10">Elevate your home cooking with our retail jars. Perfectly portioned for freshness.</p>
+              <Link href="/retail" className="inline-block px-8 py-4 border border-primary-foreground text-primary-foreground uppercase tracking-widest text-sm hover:bg-primary-foreground hover:text-primary transition-colors">
+                Shop Retail
+              </Link>
+            </div>
+          </div>
+          <div className="bg-card px-8 py-32 flex flex-col items-center text-center justify-center relative overflow-hidden group">
+            <div className="absolute inset-0 bg-white/5 group-hover:bg-transparent transition-colors z-0" />
+            <div className="relative z-10 max-w-md">
+              <h2 className="font-serif text-4xl mb-6">For the Trade</h2>
+              <p className="text-muted-foreground mb-10">Wholesale volumes for restaurants, distributors, and culinary professionals.</p>
+              <Link href="/wholesale" className="inline-block px-8 py-4 border border-secondary text-secondary uppercase tracking-widest text-sm hover:bg-secondary hover:text-background transition-colors">
+                Bulk Orders
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="py-32 bg-background border-t border-border">
+        <div className="container px-6 mx-auto max-w-3xl text-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
+            <h2 className="font-serif text-4xl mb-6">Get in Touch</h2>
+            <p className="text-muted-foreground mb-12">Have questions about our sourcing, shipping, or products? Reach out directly.</p>
+            <form className="space-y-6 text-left" onSubmit={(e) => e.preventDefault()}>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label className="text-sm tracking-widest uppercase text-muted-foreground">Name</label>
+                  <input type="text" className="w-full bg-card border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm tracking-widest uppercase text-muted-foreground">Email</label>
+                  <input type="email" className="w-full bg-card border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm tracking-widest uppercase text-muted-foreground">Message</label>
+                <textarea rows={5} className="w-full bg-card border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground" />
+              </div>
+              <button type="submit" className="w-full bg-secondary text-secondary-foreground py-4 uppercase tracking-widest text-sm font-medium hover:bg-secondary/90 transition-colors">
+                Send Message
+              </button>
+            </form>
+          </motion.div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

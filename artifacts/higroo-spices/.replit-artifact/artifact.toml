@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "HIGROO SPICES"
+version = "1.0.0"
+id = "artifacts/higroo-spices"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23062
+
+[services.development]
+run = "pnpm --filter @workspace/higroo-spices run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/higroo-spices", "run", "build" ]
+publicDir = "artifacts/higroo-spices/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23062"
+BASE_PATH = "/"
