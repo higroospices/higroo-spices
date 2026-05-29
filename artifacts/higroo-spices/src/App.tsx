@@ -10,6 +10,7 @@ import Home from "@/pages/Home";
 import Wholesale from "@/pages/Wholesale";
 import Retail from "@/pages/Retail";
 import Orders from "@/pages/Orders";
+import TrackOrder from "@/pages/TrackOrder";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/wholesale" component={Wholesale} />
       <Route path="/retail" component={Retail} />
       <Route path="/orders" component={Orders} />
+      <Route path="/track" component={TrackOrder} />
       <Route component={NotFound} />
     </Switch>
   );
