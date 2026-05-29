@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
+import { Minus, Plus } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import cardamomImg from "@assets/generated_images/green_cardamom_pods_and_291e.png";
@@ -48,24 +50,30 @@ const PRODUCTS = [
 export default function Retail() {
   const { addItem } = useCart();
   const { toast } = useToast();
+  const [quantities, setQuantities] = useState<Record<string, number>>(
+    Object.fromEntries(PRODUCTS.map((p) => [p.id, 1]))
+  );
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     toast({ title: "Message Sent", description: "We will get back to you shortly." });
   };
 
+  const changeQty = (id: string, delta: number) => {
+    setQuantities((prev) => ({ ...prev, [id]: Math.max(1, (prev[id] ?? 1) + delta) }));
+  };
+
   const handleAddToCart = (product: typeof PRODUCTS[0]) => {
-    addItem({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      unit: product.unit,
-      image: product.image,
-    });
+    const qty = quantities[product.id] ?? 1;
+    addItem(
+      { id: product.id, name: product.name, price: product.price, unit: product.unit, image: product.image },
+      qty
+    );
     toast({
-      title: "Added to Cart",
+      title: `${qty > 1 ? `${qty}x ` : ""}Added to Cart`,
       description: `${product.name} has been added to your cart.`,
     });
+    setQuantities((prev) => ({ ...prev, [product.id]: 1 }));
   };
 
   return (
@@ -122,12 +130,39 @@ export default function Retail() {
                   ))}
                 </div>
 
-                <button
-                  onClick={() => handleAddToCart(product)}
-                  className="w-full md:w-auto px-12 py-4 bg-secondary text-secondary-foreground uppercase tracking-widest text-sm font-medium hover:bg-secondary/90 transition-colors"
-                >
-                  Add to Cart
-                </button>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                  <div className="flex items-center border border-border">
+                    <button
+                      onClick={() => changeQty(product.id, -1)}
+                      disabled={quantities[product.id] <= 1}
+                      className="px-4 py-3 hover:bg-border transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                      aria-label="Decrease quantity"
+                    >
+                      <Minus className="w-4 h-4" />
+                    </button>
+                    <span className="px-6 py-3 text-sm font-mono min-w-[3rem] text-center select-none">
+                      {quantities[product.id]}
+                    </span>
+                    <button
+                      onClick={() => changeQty(product.id, 1)}
+                      className="px-4 py-3 hover:bg-border transition-colors"
+                      aria-label="Increase quantity"
+                    >
+                      <Plus className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <button
+                    onClick={() => handleAddToCart(product)}
+                    className="flex-1 sm:flex-none px-10 py-3 bg-secondary text-secondary-foreground uppercase tracking-widest text-sm font-medium hover:bg-secondary/90 transition-colors"
+                  >
+                    Add {quantities[product.id] > 1 ? `${quantities[product.id]} ` : ""}to Cart
+                    {quantities[product.id] > 1 && (
+                      <span className="ml-2 text-secondary-foreground/70">
+                        — ${(product.price * quantities[product.id]).toFixed(2)}
+                      </span>
+                    )}
+                  </button>
+                </div>
               </motion.div>
             </motion.div>
           ))}
