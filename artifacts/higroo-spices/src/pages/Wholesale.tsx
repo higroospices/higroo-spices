@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, Truck, CreditCard, Clock, Package } from "lucide-react";
 import heroImg from "@assets/generated_images/luxury_spice_brand_hero_5dc8.png";
 
 const fadeInUp = {
@@ -53,98 +53,14 @@ export default function Wholesale() {
         </div>
       </section>
 
-      {/* Pricing Tiers */}
-      <section className="py-20 border-b border-border">
-        <div className="container px-6 mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-            <div className="text-center mb-12">
-              <p className="text-secondary font-sans uppercase tracking-[0.3em] text-sm mb-4">Volume Discounts</p>
-              <h2 className="font-serif text-3xl mb-4">Pricing Tiers</h2>
-              <p className="text-muted-foreground max-w-xl mx-auto">
-                The more you order, the better your rate. Final pricing confirmed on inquiry — tiers below reflect indicative per-kg rates.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Cardamom tiers */}
-              <div className="border border-border">
-                <div className="bg-card px-6 py-4 border-b border-border flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-secondary" />
-                  <h3 className="font-serif text-lg">Green Cardamom</h3>
-                  <span className="ml-auto text-xs uppercase tracking-widest text-muted-foreground">MOQ: 10 kg</span>
-                </div>
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-border">
-                      <th className="text-left px-6 py-3 text-xs uppercase tracking-widest text-muted-foreground font-normal">Quantity</th>
-                      <th className="text-right px-6 py-3 text-xs uppercase tracking-widest text-muted-foreground font-normal">Rate / kg</th>
-                      <th className="text-right px-6 py-3 text-xs uppercase tracking-widest text-muted-foreground font-normal">Savings</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[
-                      { qty: "10 – 24 kg",   rate: "₹2,800", savings: "~22%", highlight: false },
-                      { qty: "25 – 49 kg",   rate: "₹2,500", savings: "~31%", highlight: false },
-                      { qty: "50 – 99 kg",   rate: "₹2,200", savings: "~39%", highlight: true  },
-                      { qty: "100 kg+",      rate: "Get Quote", savings: "Best Rate", highlight: false },
-                    ].map((row) => (
-                      <tr key={row.qty} className={`border-b border-border last:border-0 ${row.highlight ? "bg-secondary/5" : ""}`}>
-                        <td className="px-6 py-4 font-medium">{row.qty}</td>
-                        <td className={`px-6 py-4 text-right font-medium ${row.highlight ? "text-secondary" : ""}`}>{row.rate}</td>
-                        <td className="px-6 py-4 text-right text-muted-foreground text-xs">{row.savings}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Pepper tiers */}
-              <div className="border border-border">
-                <div className="bg-card px-6 py-4 border-b border-border flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-secondary" />
-                  <h3 className="font-serif text-lg">Malabar Black Pepper</h3>
-                  <span className="ml-auto text-xs uppercase tracking-widest text-muted-foreground">MOQ: 25 kg</span>
-                </div>
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-border">
-                      <th className="text-left px-6 py-3 text-xs uppercase tracking-widest text-muted-foreground font-normal">Quantity</th>
-                      <th className="text-right px-6 py-3 text-xs uppercase tracking-widest text-muted-foreground font-normal">Rate / kg</th>
-                      <th className="text-right px-6 py-3 text-xs uppercase tracking-widest text-muted-foreground font-normal">Savings</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[
-                      { qty: "25 – 49 kg",   rate: "₹990",     savings: "~27%", highlight: false },
-                      { qty: "50 – 99 kg",   rate: "₹880",     savings: "~35%", highlight: false },
-                      { qty: "100 – 199 kg", rate: "₹800",     savings: "~41%", highlight: true  },
-                      { qty: "200 kg+",      rate: "Get Quote", savings: "Best Rate", highlight: false },
-                    ].map((row) => (
-                      <tr key={row.qty} className={`border-b border-border last:border-0 ${row.highlight ? "bg-secondary/5" : ""}`}>
-                        <td className="px-6 py-4 font-medium">{row.qty}</td>
-                        <td className={`px-6 py-4 text-right font-medium ${row.highlight ? "text-secondary" : ""}`}>{row.rate}</td>
-                        <td className="px-6 py-4 text-right text-muted-foreground text-xs">{row.savings}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <p className="text-center text-xs text-muted-foreground mt-6">
-              * Rates are indicative and vary by grade and season. Submit the inquiry form below for a confirmed quote.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="py-24">
+      {/* Bulk Specs + Inquiry Form */}
+      <section className="py-24 border-b border-border">
         <div className="container px-6 mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-            
+
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
               <h2 className="font-serif text-3xl mb-8">Bulk Specifications</h2>
-              
+
               <div className="space-y-12">
                 <div>
                   <h3 className="text-xl font-serif text-secondary mb-4">Green Cardamom</h3>
@@ -236,6 +152,103 @@ export default function Wholesale() {
             </motion.div>
 
           </div>
+        </div>
+      </section>
+
+      {/* Delivery & Payment */}
+      <section className="py-24 bg-card">
+        <div className="container px-6 mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
+            <div className="text-center mb-14">
+              <p className="text-secondary font-sans uppercase tracking-[0.3em] text-sm mb-4">How It Works</p>
+              <h2 className="font-serif text-3xl mb-4">Delivery & Payment</h2>
+              <p className="text-muted-foreground max-w-xl mx-auto">
+                Simple, transparent terms for every bulk order — from first inquiry to your warehouse.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+              {[
+                {
+                  icon: CreditCard,
+                  title: "Payment Terms",
+                  items: [
+                    "100% advance for first order",
+                    "50% advance + 50% on dispatch (repeat buyers)",
+                    "Bank transfer (NEFT / RTGS / IMPS)",
+                    "UPI accepted for orders up to ₹2L",
+                  ],
+                },
+                {
+                  icon: Clock,
+                  title: "Dispatch Timeline",
+                  items: [
+                    "In-stock orders: 2–3 business days",
+                    "Custom grade / large qty: 5–7 days",
+                    "Same-day dispatch for orders before 12 PM",
+                    "Dispatch confirmation via WhatsApp",
+                  ],
+                },
+                {
+                  icon: Truck,
+                  title: "Shipping",
+                  items: [
+                    "Pan-India delivery via courier & freight",
+                    "Temperature-controlled packaging",
+                    "Insurance available on request",
+                    "Export (sea / air) handled on inquiry",
+                  ],
+                },
+                {
+                  icon: Package,
+                  title: "Quality Assurance",
+                  items: [
+                    "Lot-level quality certificate included",
+                    "Moisture & grade inspection before dispatch",
+                    "Returns accepted for quality discrepancies",
+                    "WhatsApp support 9 AM – 9 PM",
+                  ],
+                },
+              ].map(({ icon: Icon, title, items }) => (
+                <div key={title} className="bg-background border border-border p-6">
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="w-9 h-9 border border-secondary/40 flex items-center justify-center flex-shrink-0">
+                      <Icon className="w-4 h-4 text-secondary" />
+                    </div>
+                    <h3 className="font-serif text-lg">{title}</h3>
+                  </div>
+                  <ul className="space-y-3">
+                    {items.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <span className="text-secondary mt-0.5 flex-shrink-0">—</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            {/* CTA strip */}
+            <div className="border border-border bg-background px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <p className="font-serif text-lg mb-1">Ready to place a bulk order?</p>
+                <p className="text-muted-foreground text-sm">Our team responds within 2 hours on WhatsApp on business days.</p>
+              </div>
+              <a
+                href={`https://wa.me/919562286869?text=${encodeURIComponent("Hi HIGROO SPICES! I'd like to discuss a bulk order.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 bg-[#25D366] text-white px-8 py-3 text-sm font-medium uppercase tracking-widest hover:bg-[#20bc5a] transition-colors whitespace-nowrap flex-shrink-0"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                  <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.853L.057 23.571a.5.5 0 0 0 .612.612l5.718-1.471A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.944 9.944 0 0 1-5.065-1.381l-.363-.214-3.765.968.999-3.643-.234-.375A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+                </svg>
+                Chat on WhatsApp
+              </a>
+            </div>
+          </motion.div>
         </div>
       </section>
 
