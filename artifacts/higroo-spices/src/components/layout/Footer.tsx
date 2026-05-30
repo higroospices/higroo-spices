@@ -24,7 +24,12 @@ export function Footer() {
             <ul className="space-y-4 text-muted-foreground">
               <li>Kerala, India</li>
               <li>contact@higroospices.com</li>
-              <li>+91 (0) 123 456 7890</li>
+              <li>
+                <a href="tel:+919562286869" className="hover:text-secondary transition-colors">+91 95622 86869</a>
+              </li>
+              <li>
+                <a href="tel:+919207167117" className="hover:text-secondary transition-colors">+91 92071 67117</a>
+              </li>
             </ul>
           </div>
         </div>
