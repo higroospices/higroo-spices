@@ -78,6 +78,13 @@ const PRODUCTS: Product[] = [
 
 type SortKey = "default" | "price-asc" | "price-desc";
 
+const WA_ICON = (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 flex-shrink-0">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.853L.057 23.571a.5.5 0 0 0 .612.612l5.718-1.471A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.944 9.944 0 0 1-5.065-1.381l-.363-.214-3.765.968.999-3.643-.234-.375A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+  </svg>
+);
+
 export default function Retail() {
   const { addItem } = useCart();
   const { toast } = useToast();
@@ -90,10 +97,40 @@ export default function Retail() {
   );
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<SortKey>("default");
+  const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
+  const [contactSent, setContactSent] = useState(false);
+
+  const setContact = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setContactForm(prev => ({ ...prev, [field]: e.target.value }));
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({ title: "Message Sent", description: "We will get back to you shortly." });
+    const msg = [
+      `Hi HIGROO SPICES! I need assistance.`,
+      ``,
+      `👤 Name: ${contactForm.name || "—"}`,
+      `📧 Email: ${contactForm.email || "—"}`,
+      `💬 Message: ${contactForm.message || "—"}`,
+    ].join("\n");
+    window.open(`https://wa.me/919562286869?text=${encodeURIComponent(msg)}`, "_blank");
+    setContactSent(true);
+  };
+
+  const handleWhatsAppOrder = (product: Product) => {
+    const sizeIdx = selectedSizes[product.baseId] ?? 0;
+    const size = product.sizes[sizeIdx];
+    const qty = quantities[product.baseId] ?? 1;
+    const total = size.price * qty;
+    const msg = [
+      `Hi HIGROO SPICES! I'd like to place an order.`,
+      ``,
+      `🛒 ${product.name} · ${size.weight}`,
+      `   Qty: ${qty}  ×  ${fmt(size.price)}`,
+      `💰 Total: ${fmt(total)}`,
+      ``,
+      `Please confirm availability and share payment/delivery details. Thank you!`,
+    ].join("\n");
+    window.open(`https://wa.me/919562286869?text=${encodeURIComponent(msg)}`, "_blank");
   };
 
   const changeQty = (baseId: string, delta: number) => {
@@ -308,6 +345,14 @@ export default function Retail() {
                               <span className="ml-2 text-secondary-foreground/70 normal-case tracking-normal">— {fmt(lineTotal)}</span>
                             )}
                           </button>
+                          <button
+                            onClick={() => handleWhatsAppOrder(product)}
+                            title="Order directly via WhatsApp"
+                            className="flex items-center justify-center gap-2 px-5 py-3 bg-[#25D366] text-white text-sm font-medium hover:bg-[#20bc5a] transition-colors uppercase tracking-widest whitespace-nowrap"
+                          >
+                            {WA_ICON}
+                            Order
+                          </button>
                         </div>
                       </motion.div>
                     </motion.div>
@@ -324,25 +369,38 @@ export default function Retail() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
             <h2 className="font-serif text-3xl mb-6">Need Assistance?</h2>
             <p className="text-muted-foreground mb-10">Have questions about your order or our spices? We're here to help.</p>
-            <form className="space-y-6 text-left" onSubmit={handleContactSubmit}>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-sm tracking-widest uppercase text-muted-foreground">Name</label>
-                  <input type="text" className="w-full bg-background border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground" />
+            {contactSent ? (
+              <div className="flex flex-col items-center justify-center py-16 gap-4">
+                <div className="w-14 h-14 rounded-full bg-[#25D366]/20 flex items-center justify-center text-[#25D366]">{WA_ICON}</div>
+                <h3 className="font-serif text-2xl">Message Sent!</h3>
+                <p className="text-muted-foreground max-w-sm">We've received your message on WhatsApp and will reply shortly.</p>
+                <button onClick={() => { setContactSent(false); setContactForm({ name: "", email: "", message: "" }); }}
+                  className="mt-4 text-sm uppercase tracking-widest text-secondary border border-secondary px-6 py-2 hover:bg-secondary hover:text-background transition-colors">
+                  Send Another
+                </button>
+              </div>
+            ) : (
+              <form className="space-y-6 text-left" onSubmit={handleContactSubmit}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-sm tracking-widest uppercase text-muted-foreground">Name</label>
+                    <input type="text" value={contactForm.name} onChange={setContact("name")} className="w-full bg-background border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground" />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm tracking-widest uppercase text-muted-foreground">Email</label>
+                    <input type="email" value={contactForm.email} onChange={setContact("email")} className="w-full bg-background border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground" />
+                  </div>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm tracking-widest uppercase text-muted-foreground">Email</label>
-                  <input type="email" className="w-full bg-background border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground" />
+                  <label className="text-sm tracking-widest uppercase text-muted-foreground">Message</label>
+                  <textarea rows={4} value={contactForm.message} onChange={setContact("message")} className="w-full bg-background border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground" />
                 </div>
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm tracking-widest uppercase text-muted-foreground">Message</label>
-                <textarea rows={4} className="w-full bg-background border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground" />
-              </div>
-              <button type="submit" className="w-full border border-secondary text-secondary py-4 uppercase tracking-widest text-sm font-medium hover:bg-secondary hover:text-background transition-colors">
-                Contact Support
-              </button>
-            </form>
+                <button type="submit" className="w-full border border-secondary text-secondary py-4 uppercase tracking-widest text-sm font-medium hover:bg-secondary hover:text-background transition-colors flex items-center justify-center gap-3">
+                  {WA_ICON}
+                  Send via WhatsApp
+                </button>
+              </form>
+            )}
           </motion.div>
         </div>
       </section>
