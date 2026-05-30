@@ -66,7 +66,7 @@ export default function Wholesale() {
                   <ul className="space-y-3 text-muted-foreground">
                     <li className="flex justify-between border-b border-border pb-2">
                       <span>Grades Available</span>
-                      <span className="text-foreground">7mm, 8mm (Jumbo)</span>
+                      <span className="text-foreground">6mm, 7mm, 8mm (Jumbo), 9mm (Extra Jumbo)</span>
                     </li>
                     <li className="flex justify-between border-b border-border pb-2">
                       <span>Packaging</span>
@@ -84,7 +84,7 @@ export default function Wholesale() {
                   <ul className="space-y-3 text-muted-foreground">
                     <li className="flex justify-between border-b border-border pb-2">
                       <span>Grades Available</span>
-                      <span className="text-foreground">TGEB, TGSEB, 500 GL</span>
+                      <span className="text-foreground">TGEB, TGSEB, 500 GL, 550 GL, 600 GL</span>
                     </li>
                     <li className="flex justify-between border-b border-border pb-2">
                       <span>Packaging</span>

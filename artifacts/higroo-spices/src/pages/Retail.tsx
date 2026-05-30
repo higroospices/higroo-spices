@@ -50,10 +50,10 @@ const PRODUCTS: Product[] = [
       { label: "Health", text: "Rich in antioxidants, aids digestion, and naturally breath-freshening." },
     ],
     sizes: [
-      { label: "100g", weight: "100g Jar",  price: 1999 },
-      { label: "250g", weight: "250g Jar",  price: 4299, badge: "Popular" },
-      { label: "500g", weight: "500g Jar",  price: 7999 },
-      { label: "1kg",  weight: "1kg Bag",   price: 14999, badge: "Best Value" },
+      { label: "100g", weight: "100g Jar",  price: 319 },
+      { label: "200g", weight: "200g Jar",  price: 589, badge: "Popular" },
+      { label: "500g", weight: "500g Jar",  price: 1969 },
+      { label: "1kg",  weight: "1kg Bag",   price: 3599, badge: "Best Value" },
     ],
   },
   {
@@ -68,10 +68,10 @@ const PRODUCTS: Product[] = [
       { label: "Health", text: "Enhances nutrient absorption (especially curcumin) and offers potent anti-inflammatory properties." },
     ],
     sizes: [
-      { label: "100g", weight: "100g Jar",  price: 299 },
-      { label: "250g", weight: "250g Jar",  price: 649,  badge: "Popular" },
-      { label: "500g", weight: "500g Jar",  price: 1199 },
-      { label: "1kg",  weight: "1kg Bag",   price: 2199, badge: "Best Value" },
+      { label: "100g", weight: "100g Jar",  price: 139 },
+      { label: "200g", weight: "200g Jar",  price: 289,  badge: "Popular" },
+      { label: "500g", weight: "500g Jar",  price: 699 },
+      { label: "1kg",  weight: "1kg Bag",   price: 1359, badge: "Best Value" },
     ],
   },
 ];
