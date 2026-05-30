@@ -21,6 +21,7 @@ export function Navbar() {
     { href: "/", label: "Home" },
     { href: "/retail", label: "Retail Shop" },
     { href: "/wholesale", label: "Wholesale" },
+    { href: "/our-story", label: "Our Story" },
     { href: "/orders", label: "My Orders" },
     { href: "/track", label: "Track Order" },
   ];
