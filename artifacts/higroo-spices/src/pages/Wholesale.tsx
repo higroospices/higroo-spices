@@ -53,6 +53,91 @@ export default function Wholesale() {
         </div>
       </section>
 
+      {/* Pricing Tiers */}
+      <section className="py-20 border-b border-border">
+        <div className="container px-6 mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
+            <div className="text-center mb-12">
+              <p className="text-secondary font-sans uppercase tracking-[0.3em] text-sm mb-4">Volume Discounts</p>
+              <h2 className="font-serif text-3xl mb-4">Pricing Tiers</h2>
+              <p className="text-muted-foreground max-w-xl mx-auto">
+                The more you order, the better your rate. Final pricing confirmed on inquiry — tiers below reflect indicative per-kg rates.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* Cardamom tiers */}
+              <div className="border border-border">
+                <div className="bg-card px-6 py-4 border-b border-border flex items-center gap-3">
+                  <div className="w-2 h-2 rounded-full bg-secondary" />
+                  <h3 className="font-serif text-lg">Green Cardamom</h3>
+                  <span className="ml-auto text-xs uppercase tracking-widest text-muted-foreground">MOQ: 10 kg</span>
+                </div>
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th className="text-left px-6 py-3 text-xs uppercase tracking-widest text-muted-foreground font-normal">Quantity</th>
+                      <th className="text-right px-6 py-3 text-xs uppercase tracking-widest text-muted-foreground font-normal">Rate / kg</th>
+                      <th className="text-right px-6 py-3 text-xs uppercase tracking-widest text-muted-foreground font-normal">Savings</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      { qty: "10 – 24 kg",   rate: "₹2,800", savings: "~22%", highlight: false },
+                      { qty: "25 – 49 kg",   rate: "₹2,500", savings: "~31%", highlight: false },
+                      { qty: "50 – 99 kg",   rate: "₹2,200", savings: "~39%", highlight: true  },
+                      { qty: "100 kg+",      rate: "Get Quote", savings: "Best Rate", highlight: false },
+                    ].map((row) => (
+                      <tr key={row.qty} className={`border-b border-border last:border-0 ${row.highlight ? "bg-secondary/5" : ""}`}>
+                        <td className="px-6 py-4 font-medium">{row.qty}</td>
+                        <td className={`px-6 py-4 text-right font-medium ${row.highlight ? "text-secondary" : ""}`}>{row.rate}</td>
+                        <td className="px-6 py-4 text-right text-muted-foreground text-xs">{row.savings}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Pepper tiers */}
+              <div className="border border-border">
+                <div className="bg-card px-6 py-4 border-b border-border flex items-center gap-3">
+                  <div className="w-2 h-2 rounded-full bg-secondary" />
+                  <h3 className="font-serif text-lg">Malabar Black Pepper</h3>
+                  <span className="ml-auto text-xs uppercase tracking-widest text-muted-foreground">MOQ: 25 kg</span>
+                </div>
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th className="text-left px-6 py-3 text-xs uppercase tracking-widest text-muted-foreground font-normal">Quantity</th>
+                      <th className="text-right px-6 py-3 text-xs uppercase tracking-widest text-muted-foreground font-normal">Rate / kg</th>
+                      <th className="text-right px-6 py-3 text-xs uppercase tracking-widest text-muted-foreground font-normal">Savings</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      { qty: "25 – 49 kg",   rate: "₹990",     savings: "~27%", highlight: false },
+                      { qty: "50 – 99 kg",   rate: "₹880",     savings: "~35%", highlight: false },
+                      { qty: "100 – 199 kg", rate: "₹800",     savings: "~41%", highlight: true  },
+                      { qty: "200 kg+",      rate: "Get Quote", savings: "Best Rate", highlight: false },
+                    ].map((row) => (
+                      <tr key={row.qty} className={`border-b border-border last:border-0 ${row.highlight ? "bg-secondary/5" : ""}`}>
+                        <td className="px-6 py-4 font-medium">{row.qty}</td>
+                        <td className={`px-6 py-4 text-right font-medium ${row.highlight ? "text-secondary" : ""}`}>{row.rate}</td>
+                        <td className="px-6 py-4 text-right text-muted-foreground text-xs">{row.savings}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <p className="text-center text-xs text-muted-foreground mt-6">
+              * Rates are indicative and vary by grade and season. Submit the inquiry form below for a confirmed quote.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
       <section className="py-24">
         <div className="container px-6 mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
