@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { Link } from "wouter";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -16,7 +16,7 @@ const KERALA_LANDSCAPE =
 const FARM_HANDS =
   "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1400&q=85";
 
-const fade = {
+const fade: Variants = {
   hidden: { opacity: 0, y: 36 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: "easeOut" } },
 };

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { useState } from "react";
 import { Link } from "wouter";
 import { Navbar } from "@/components/layout/Navbar";
@@ -9,7 +9,7 @@ import heroImg from "@assets/generated_images/luxury_spice_brand_hero_5dc8.png";
 import cardamomImg from "@assets/generated_images/green_cardamom_pods_and_291e.png";
 import pepperImg from "@assets/generated_images/black_pepper_corns_and_e6d5.png";
 
-const fadeInUp = {
+const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 40 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
 };
