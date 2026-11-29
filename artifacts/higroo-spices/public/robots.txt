@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://higroospices.github.io/higroo-spices/sitemap.xml
