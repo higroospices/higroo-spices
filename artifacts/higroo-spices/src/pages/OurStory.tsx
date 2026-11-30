@@ -246,7 +246,17 @@ export default function OurStory() {
               onError={(e) => { (e.target as HTMLImageElement).src = pepperImg; }}
             />
             <div className="absolute inset-0 bg-background/15" />
-            <p className="absolute bottom-4 right-4 text-xs text-white/60 uppercase tracking-wi…128 tokens truncated…once: true }} variants={fade} className="text-center mb-20">
+            <p className="absolute bottom-4 right-4 text-xs text-white/60 uppercase tracking-widest">
+              Wayanad · Kerala
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Our Values ───────────────────────────────────────────── */}
+      <section className="py-32 border-t border-border">
+        <div className="container px-6 mx-auto max-w-6xl">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fade} className="text-center mb-20">
             <p className="text-secondary text-xs uppercase tracking-[0.4em] font-sans mb-4">What We Stand For</p>
             <h2 className="font-serif text-4xl">Three Principles.<br />Non-Negotiable.</h2>
           </motion.div>
