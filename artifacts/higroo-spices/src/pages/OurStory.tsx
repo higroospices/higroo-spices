@@ -24,18 +24,18 @@ const fade: Variants = {
 const VALUES = [
   {
     num: "01",
-    title: "Radical Traceability",
-    body: "Every bag we sell carries a lot code traceable to the exact estate and harvest season. You always know where your spice came from.",
+    title: "Clear Conversations",
+    body: "We discuss the product, quantity, price and delivery destination with each customer before an order is prepared.",
   },
   {
     num: "02",
-    title: "No Middlemen",
-    body: "We deal directly with growers in Kerala's Western Ghats and Malabar Coast, cutting out every layer of margin that dilutes both quality and price.",
+    title: "Retail & Wholesale",
+    body: "Customers can order retail packs or contact us to discuss a wholesale requirement.",
   },
   {
     num: "03",
-    title: "Obsessive Grading",
-    body: "Less than 40% of what we source passes our visual and aroma grade. The rest goes back. We would rather sell nothing than something ordinary.",
+    title: "Export Enquiries",
+    body: "We export spices internationally. Buyers can share their product needs and destination to begin a conversation.",
   },
 ];
 
@@ -68,7 +68,7 @@ export default function OurStory() {
             Our Story
           </h1>
           <p className="text-foreground/60 max-w-lg leading-relaxed text-base md:text-lg">
-            Two spices. One uncompromising standard. Rooted in the forests of Kerala.
+            Kerala-based suppliers of green cardamom, Malabar black pepper and a cardamom tea blend.
           </p>
         </motion.div>
 
@@ -96,13 +96,13 @@ export default function OurStory() {
                 the mountains.
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-6 text-base">
-                The Western Ghats of Kerala — one of the world's eight biodiversity hotspots — have been growing cardamom for over two thousand years. The combination of altitude, humidity, and rich volcanic soil creates a terroir found nowhere else on earth.
+                Higroo Spices is based in Kerala, India. Our range includes green cardamom and Malabar black pepper for retail, wholesale and export buyers, as well as a cardamom tea blend for retail customers.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-6 text-base">
-                HIGROO was founded with a single question: why is the spice that reaches most Indian kitchens so pale a shadow of what grows in these forests? The answer, almost always, was the supply chain.
+                We serve retail customers directly and discuss wholesale requirements with buyers before quoting. For international enquiries, customers can include the destination country and quantity they are looking for.
               </p>
               <p className="text-muted-foreground leading-relaxed text-base">
-                We set out to fix that — not by reinventing farming, but by removing every unnecessary step between the grower's hand and yours.
+                After a wholesale price is agreed, we prepare the order and arrange transport through VRL or our own delivery, depending on the order. Retail customers share their address so we can coordinate delivery.
               </p>
             </motion.div>
 
@@ -126,11 +126,6 @@ export default function OurStory() {
               <p className="text-xs text-muted-foreground uppercase tracking-widest mt-3">
                 Western Ghats · Kerala, India
               </p>
-              {/* Floating stat */}
-              <div className="absolute -bottom-6 -left-6 bg-secondary text-background px-6 py-4 hidden md:block">
-                <p className="font-serif text-3xl">2000+</p>
-                <p className="text-xs uppercase tracking-widest mt-1">Years of cultivation</p>
-              </div>
             </motion.div>
           </div>
         </div>
@@ -163,13 +158,13 @@ export default function OurStory() {
           >
             <p className="text-secondary text-xs uppercase tracking-[0.4em] font-sans mb-6">Green Cardamom</p>
             <h2 className="font-serif text-3xl md:text-4xl mb-6 leading-tight">
-              Idukki District —<br />where cardamom<br />reaches its peak.
+                Green cardamom<br />for kitchens and<br />trade buyers.
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-6">
-              At altitudes between 800–1,500 metres in Idukki, cardamom plants grow in the natural shade of towering forest canopies. The slow, cool ripening concentrates the essential oils — the compounds responsible for that distinctive sweet-camphor note absent in lowland varieties.
+              Green cardamom is one of the spices in the Higroo Spices range. Customers can explore retail packs or send us a wholesale enquiry with the quantity they need.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              Our growers harvest by hand, selecting only fully ripe green pods. Each lot is dried at low temperature to preserve volatile aroma compounds that aggressive industrial drying destroys.
+              We discuss availability, pricing and delivery details directly with customers before an order is prepared.
             </p>
             <div className="flex items-center gap-4">
               <img src={cardamomImg} alt="Green cardamom pods" className="w-16 h-16 object-cover" />
@@ -199,8 +194,8 @@ export default function OurStory() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fade}>
             <div className="w-12 h-px bg-secondary mx-auto mb-10" />
             <blockquote className="font-serif text-3xl md:text-4xl leading-snug mb-10">
-              "The first honest spice brand from Kerala.<br />
-              <em className="text-secondary">Nothing added. Nothing hidden.</em>"
+              "Spices from Kerala for retail,<br />
+              <em className="text-secondary">wholesale and export buyers.</em>"
             </blockquote>
             <div className="w-12 h-px bg-secondary mx-auto" />
           </motion.div>
@@ -217,13 +212,13 @@ export default function OurStory() {
           >
             <p className="text-secondary text-xs uppercase tracking-[0.4em] font-sans mb-6">Malabar Black Pepper</p>
             <h2 className="font-serif text-3xl md:text-4xl mb-6 leading-tight">
-              Wayanad &amp; Kozhikode —<br />the Malabar Coast's<br />finest peppercorns.
+              Malabar black pepper<br />for retail and<br />wholesale supply.
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-6">
-              Long before pepper was traded globally, Malabar was its origin. The heavy monsoon rainfall and mineral-rich laterite soils of Wayanad produce peppercorns with a piperine density consistently higher than commodity grades — meaning more heat, more complexity, more depth.
+              Malabar black pepper is available through our retail range and for wholesale enquiries. Contact us with your product and quantity requirements to discuss pricing.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              We source only fully ripe black berries, sun-dried on mats for 7–10 days to develop the characteristic wrinkled skin and concentrated flavour that fresh-ground Malabar pepper is prized for worldwide.
+              For export enquiries, include the destination country so we can discuss order and shipping arrangements with you.
             </p>
             <div className="flex items-center gap-4">
               <img src={pepperImg} alt="Malabar black pepper" className="w-16 h-16 object-cover" />
@@ -251,17 +246,7 @@ export default function OurStory() {
               onError={(e) => { (e.target as HTMLImageElement).src = pepperImg; }}
             />
             <div className="absolute inset-0 bg-background/15" />
-            <p className="absolute bottom-4 right-4 text-xs text-white/60 uppercase tracking-widest">
-              Wayanad · Kerala
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Our Values ───────────────────────────────────────────── */}
-      <section className="py-32 border-t border-border">
-        <div className="container px-6 mx-auto max-w-6xl">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fade} className="text-center mb-20">
+            <p className="absolute bottom-4 right-4 text-xs text-white/60 uppercase tracking-wi…128 tokens truncated…once: true }} variants={fade} className="text-center mb-20">
             <p className="text-secondary text-xs uppercase tracking-[0.4em] font-sans mb-4">What We Stand For</p>
             <h2 className="font-serif text-4xl">Three Principles.<br />Non-Negotiable.</h2>
           </motion.div>
@@ -312,10 +297,10 @@ export default function OurStory() {
                 <em className="text-secondary">nature and craft.</em>
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                The HIGROO mark — two vertical bars in forest green and harvest gold, bound by a sprig of leaves — represents the two spices we champion and the estates they come from. Green for the cardamom highlands. Gold for the sun-dried pepper of the Malabar plains.
+                The HIGROO mark uses forest green, harvest gold and a leaf motif to reflect the company's spice range and its Kerala roots.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-8">
-                The leaf at the centre is a reminder of where everything begins: not in a factory, but in the soil.
+                The leaf at the centre represents the natural ingredients at the heart of the brand.
               </p>
               <div className="flex gap-4">
                 <Link href="/retail">
@@ -350,7 +335,7 @@ export default function OurStory() {
             <em className="text-secondary">once.</em>
           </h2>
           <p className="text-muted-foreground mb-12 leading-relaxed">
-            Join thousands of home cooks, chefs, and distributors who've made the switch to Kerala's finest.
+            Shop our retail products, or contact our team about wholesale and international spice orders.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/retail">
