@@ -44,10 +44,10 @@ const PRODUCTS: Product[] = [
     category: "Cardamom",
     image: cardamomImg,
     description:
-      "Hand-harvested from the shaded slopes of the Western Ghats. Our cardamom pods are exceptionally bold, boasting a vibrant green hue and an intense, sweet-camphor aroma that instantly elevates chai, biryanis, and desserts.",
+      "Whole green cardamom for tea, cooking and baking. Available in the retail pack sizes and prices shown below.",
     benefits: [
       { label: "Usage", text: "Crush lightly before steeping in liquids or toast dry before grinding." },
-      { label: "Health", text: "Rich in antioxidants, aids digestion, and naturally breath-freshening." },
+      { label: "In the kitchen", text: "Use in chai, biryani, desserts and other recipes. Crush or grind as needed." },
     ],
     sizes: [
       { label: "100g", weight: "100g Jar",  price: 319 },
@@ -62,10 +62,10 @@ const PRODUCTS: Product[] = [
     category: "Pepper",
     image: pepperImg,
     description:
-      "The \"King of Spices\" in its finest form. Cultivated in the high-altitude regions, these peppercorns are dense and rich in piperine, delivering a sharp, penetrating heat with complex woody and citrus undertones.",
+      "Whole Malabar black peppercorns for seasoning and cooking. Available in the retail pack sizes and prices shown below.",
     benefits: [
       { label: "Usage", text: "Grind fresh over finished dishes to preserve volatile essential oils." },
-      { label: "Health", text: "Enhances nutrient absorption (especially curcumin) and offers potent anti-inflammatory properties." },
+      { label: "In the kitchen", text: "Grind into curries, soups, marinades and other savoury dishes." },
     ],
     sizes: [
       { label: "100g", weight: "100g Jar",  price: 139 },
@@ -181,7 +181,7 @@ export default function Retail() {
             Retail Shop
           </motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="text-muted-foreground leading-relaxed">
-            Bring the authentic aroma of Kerala into your home kitchen. Choose your size — from single jars to generous bulk bags.
+            Shop green cardamom and Malabar black pepper in the sizes and prices shown below. Retail orders can be delivered to your address.
           </motion.p>
         </div>
       </section>
@@ -364,6 +364,14 @@ export default function Retail() {
         </div>
       </section>
 
+      <section id="cardamom-tea" className="py-16 bg-background border-t border-border">
+        <div className="container px-6 mx-auto max-w-4xl text-center">
+          <h2 className="font-serif text-3xl mb-4">Cardamom Tea Blend</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-6">Our retail range also includes a cardamom tea blend. Contact us for current availability and product details.</p>
+          <a href={`https://wa.me/919562286869?text=${encodeURIComponent("Hi Higroo Spices, please share the current availability and details for your cardamom tea blend.")}`} target="_blank" rel="noopener noreferrer" className="inline-block px-8 py-3 bg-secondary text-secondary-foreground uppercase tracking-widest text-sm hover:bg-secondary/90 transition-colors">Ask about the tea blend</a>
+        </div>
+      </section>
+
       <section className="py-24 bg-card border-t border-border">
         <div className="container px-6 mx-auto max-w-3xl text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
@@ -372,8 +380,8 @@ export default function Retail() {
             {contactSent ? (
               <div className="flex flex-col items-center justify-center py-16 gap-4">
                 <div className="w-14 h-14 rounded-full bg-[#25D366]/20 flex items-center justify-center text-[#25D366]">{WA_ICON}</div>
-                <h3 className="font-serif text-2xl">Message Sent!</h3>
-                <p className="text-muted-foreground max-w-sm">We've received your message on WhatsApp and will reply shortly.</p>
+                <h3 className="font-serif text-2xl">WhatsApp message ready</h3>
+                <p className="text-muted-foreground max-w-sm">WhatsApp opened with your message. Press Send there to contact our team.</p>
                 <button onClick={() => { setContactSent(false); setContactForm({ name: "", email: "", message: "" }); }}
                   className="mt-4 text-sm uppercase tracking-widest text-secondary border border-secondary px-6 py-2 hover:bg-secondary hover:text-background transition-colors">
                   Send Another
