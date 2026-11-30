@@ -44,9 +44,9 @@ function ContactSection() {
           {submitted ? (
             <div className="flex flex-col items-center justify-center py-16 gap-4">
               <CheckCircle className="w-14 h-14 text-secondary" />
-              <h3 className="font-serif text-2xl">Message Sent!</h3>
+              <h3 className="font-serif text-2xl">WhatsApp message ready</h3>
               <p className="text-muted-foreground max-w-sm">
-                Your message has been sent to us on WhatsApp. We'll get back to you shortly.
+                WhatsApp opened with your message. Press Send there to contact our team.
               </p>
               <button onClick={() => { setSubmitted(false); setForm({ name: "", email: "", message: "" }); }}
                 className="mt-4 text-sm uppercase tracking-widest text-secondary border border-secondary px-6 py-2 hover:bg-secondary hover:text-background transition-colors">
@@ -104,14 +104,14 @@ export default function Home() {
         <div className="container relative z-10 px-6 text-center mt-20">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="max-w-4xl mx-auto">
             <motion.p variants={fadeInUp} className="text-secondary font-sans uppercase tracking-[0.3em] text-sm mb-6">
-              Heritage-Driven Quality
+              Kerala spices for retail, wholesale and export
             </motion.p>
             <motion.h1 variants={fadeInUp} className="font-serif text-5xl md:text-7xl lg:text-8xl leading-tight mb-8">
-              The Essence of <br />
-              <span className="text-secondary italic">True Kerala</span>
+              Cardamom, Pepper <br />
+              <span className="text-secondary italic">and Tea</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg md:text-xl text-foreground/80 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
-              Premium hand-picked green cardamom and sharp Malabar black pepper. Sourced directly from the lush estates of India for those who demand uncompromising authenticity.
+              Higroo Spices supplies green cardamom and Malabar black pepper to retail and wholesale customers, and exports spices internationally. Our retail range also includes a cardamom tea blend.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <Link href="/retail" className="w-full sm:w-auto px-8 py-4 bg-secondary text-secondary-foreground font-medium uppercase tracking-widest text-sm hover:bg-secondary/90 transition-colors text-center">
@@ -133,16 +133,16 @@ export default function Home() {
             className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center divide-y md:divide-y-0 md:divide-x divide-border"
           >
             <motion.div variants={fadeInUp} className="pt-8 md:pt-0">
-              <h3 className="font-serif text-xl text-secondary mb-4">Origin Guaranteed</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">Sourced exclusively from heritage estates in Kerala, ensuring the truest flavor profile.</p>
+              <h3 className="font-serif text-xl text-secondary mb-4">Retail & Wholesale</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">Choose retail packs or request a quote for your wholesale requirement.</p>
             </motion.div>
             <motion.div variants={fadeInUp} className="pt-8 md:pt-0">
-              <h3 className="font-serif text-xl text-secondary mb-4">Unmatched Purity</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">Hand-sorted and naturally processed without additives. 100% natural spices.</p>
+              <h3 className="font-serif text-xl text-secondary mb-4">International Exports</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">We handle spice export enquiries from buyers outside India.</p>
             </motion.div>
             <motion.div variants={fadeInUp} className="pt-8 md:pt-0">
-              <h3 className="font-serif text-xl text-secondary mb-4">Chef Approved</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">Trusted by luxury kitchens and bulk restaurants for consistent, bold aromas.</p>
+              <h3 className="font-serif text-xl text-secondary mb-4">Direct Enquiries</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">Tell us the product, quantity and destination to discuss pricing and delivery.</p>
             </motion.div>
           </motion.div>
         </div>
@@ -156,7 +156,7 @@ export default function Home() {
             className="text-center mb-20"
           >
             <h2 className="font-serif text-4xl md:text-5xl mb-6">Our Signature Selection</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">The foundation of our collection. We focus on doing two things exceptionally well.</p>
+            <p className="text-muted-foreground max-w-2xl mx-auto">Explore green cardamom and Malabar black pepper, plus our cardamom tea blend in the retail range.</p>
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
@@ -170,7 +170,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
               </div>
               <h3 className="font-serif text-3xl mb-4">Premium Green Cardamom</h3>
-              <p className="text-muted-foreground mb-6 leading-relaxed">Bold, deeply aromatic pods bursting with essential oils. Hand-picked for the perfect green hue and size.</p>
+              <p className="text-muted-foreground mb-6 leading-relaxed">Whole green cardamom for tea, cooking and baking, available in retail packs and for wholesale enquiries.</p>
               <Link href="/retail" className="inline-block uppercase tracking-widest text-sm text-secondary border-b border-secondary pb-1 hover:text-white hover:border-white transition-colors">
                 Explore Cardamom
               </Link>
@@ -186,7 +186,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
               </div>
               <h3 className="font-serif text-3xl mb-4">Malabar Black Pepper</h3>
-              <p className="text-muted-foreground mb-6 leading-relaxed">Sharp, penetrating heat with complex woody notes. Cultivated in the high ranges for maximum potency.</p>
+              <p className="text-muted-foreground mb-6 leading-relaxed">Whole black peppercorns for everyday cooking, available in retail packs and for wholesale enquiries.</p>
               <Link href="/retail" className="inline-block uppercase tracking-widest text-sm text-secondary border-b border-secondary pb-1 hover:text-white hover:border-white transition-colors">
                 Explore Pepper
               </Link>
