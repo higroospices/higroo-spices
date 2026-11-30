@@ -2,7 +2,7 @@ import { motion, type Variants } from "framer-motion";
 import { useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { CheckCircle, Truck, CreditCard, Clock, Package } from "lucide-react";
+import { CheckCircle, Truck, Clock, Package } from "lucide-react";
 import heroImg from "@assets/generated_images/luxury_spice_brand_hero_5dc8.png";
 
 const fadeInUp: Variants = {
@@ -48,7 +48,7 @@ export default function Wholesale() {
             Wholesale Trading
           </motion.h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="text-lg text-foreground/80 font-light leading-relaxed">
-            Partner with HIGROO for uncompromising quality at scale. We supply luxury restaurants, boutique food brands, and premium distributors globally.
+            We supply green cardamom and Malabar black pepper to wholesale buyers in India and international markets. Share your product, quantity and destination so we can discuss pricing and dispatch.
           </motion.p>
         </div>
       </section>
@@ -59,44 +59,17 @@ export default function Wholesale() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-              <h2 className="font-serif text-3xl mb-8">Bulk Specifications</h2>
+              <h2 className="font-serif text-3xl mb-8">Request a Wholesale Quote</h2>
 
               <div className="space-y-12">
-                <div>
-                  <h3 className="text-xl font-serif text-secondary mb-4">Green Cardamom</h3>
-                  <ul className="space-y-3 text-muted-foreground">
-                    <li className="flex justify-between border-b border-border pb-2">
-                      <span>Grades Available</span>
-                      <span className="text-foreground">6mm, 7mm, 8mm (Jumbo), 9mm (Extra Jumbo)</span>
-                    </li>
-                    <li className="flex justify-between border-b border-border pb-2">
-                      <span>Packaging</span>
-                      <span className="text-foreground">1kg, 5kg foil lined, 25kg sacks</span>
-                    </li>
-                    <li className="flex justify-between border-b border-border pb-2">
-                      <span>Minimum Order</span>
-                      <span className="text-foreground">10 kg</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-serif text-secondary mb-4">Malabar Black Pepper</h3>
-                  <ul className="space-y-3 text-muted-foreground">
-                    <li className="flex justify-between border-b border-border pb-2">
-                      <span>Grades Available</span>
-                      <span className="text-foreground">TGEB, TGSEB, 500 GL, 550 GL, 600 GL</span>
-                    </li>
-                    <li className="flex justify-between border-b border-border pb-2">
-                      <span>Packaging</span>
-                      <span className="text-foreground">5kg, 25kg PP bags</span>
-                    </li>
-                    <li className="flex justify-between border-b border-border pb-2">
-                      <span>Minimum Order</span>
-                      <span className="text-foreground">25 kg</span>
-                    </li>
-                  </ul>
-                </div>
+                <p className="text-muted-foreground leading-relaxed">Ask about green cardamom or Malabar black pepper. Include the quantity you need and delivery destination. Our team will contact you with the available options and price for your requirement.</p>
+                <ol className="space-y-5 text-muted-foreground list-decimal pl-5">
+                  <li>Send your product, quantity and destination through the form.</li>
+                  <li>We contact you to discuss pricing and order details.</li>
+                  <li>Once you approve the price, we prepare the order for dispatch.</li>
+                  <li>We arrange transport through VRL or our own delivery, as suitable for the order.</li>
+                </ol>
+                <p className="text-sm text-muted-foreground">For export enquiries, include your country and destination. Shipping, packaging, payment and timing are confirmed for each order.</p>
               </div>
             </motion.div>
 
@@ -105,9 +78,9 @@ export default function Wholesale() {
               {submitted ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center gap-4">
                   <CheckCircle className="w-14 h-14 text-secondary" />
-                  <h3 className="font-serif text-2xl">Inquiry Sent!</h3>
+                  <h3 className="font-serif text-2xl">WhatsApp inquiry ready</h3>
                   <p className="text-muted-foreground max-w-sm">
-                    Your inquiry has been sent to us on WhatsApp. We'll respond within 24 hours with pricing details.
+                    WhatsApp opened with your inquiry. Press Send there to contact our team; we will discuss pricing and order details with you.
                   </p>
                   <button onClick={() => { setSubmitted(false); setForm({ company: "", contact: "", email: "", phone: "", interest: "" }); }}
                     className="mt-4 text-sm uppercase tracking-widest text-secondary border border-secondary px-6 py-2 hover:bg-secondary hover:text-background transition-colors">
@@ -137,8 +110,8 @@ export default function Wholesale() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm tracking-widest uppercase text-muted-foreground">Product Interest & Quantity</label>
-                    <textarea rows={4} value={form.interest} onChange={set("interest")} className="w-full bg-background border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground placeholder:text-muted-foreground/50" placeholder="E.g., 50kg Green Cardamom 8mm" />
+                    <label className="text-sm tracking-widest uppercase text-muted-foreground">Product, Quantity & Destination</label>
+                    <textarea rows={4} value={form.interest} onChange={set("interest")} className="w-full bg-background border border-border p-3 focus:outline-none focus:border-secondary transition-colors text-foreground placeholder:text-muted-foreground/50" placeholder="Example: green cardamom, quantity required, delivery country/city" />
                   </div>
                   <button type="submit" className="w-full bg-secondary text-secondary-foreground py-4 uppercase tracking-widest text-sm font-medium hover:bg-secondary/90 transition-colors flex items-center justify-center gap-3">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
@@ -163,50 +136,46 @@ export default function Wholesale() {
               <p className="text-secondary font-sans uppercase tracking-[0.3em] text-sm mb-4">How It Works</p>
               <h2 className="font-serif text-3xl mb-4">Delivery & Payment</h2>
               <p className="text-muted-foreground max-w-xl mx-auto">
-                Simple, transparent terms for every bulk order — from first inquiry to your warehouse.
+                We confirm order and delivery details with you before preparing the shipment.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
               {[
                 {
-                  icon: CreditCard,
-                  title: "Payment Terms",
+                  icon: Package,
+                  title: "Quote & Confirmation",
                   items: [
-                    "100% advance for first order",
-                    "50% advance + 50% on dispatch (repeat buyers)",
-                    "Bank transfer (NEFT / RTGS / IMPS)",
-                    "UPI accepted for orders up to ₹2L",
+                    "Share the product and quantity you need",
+                    "We discuss the price with you",
+                    "Order preparation starts after price approval",
                   ],
                 },
                 {
                   icon: Clock,
-                  title: "Dispatch Timeline",
+                  title: "Order Preparation",
                   items: [
-                    "In-stock orders: 2–3 business days",
-                    "Custom grade / large qty: 5–7 days",
-                    "Same-day dispatch for orders before 12 PM",
-                    "Dispatch confirmation via WhatsApp",
+                    "We begin packaging after you approve the quote",
+                    "Packaging and dispatch details are confirmed per order",
+                    "Our team is available for enquiries 24 hours",
                   ],
                 },
                 {
                   icon: Truck,
                   title: "Shipping",
                   items: [
-                    "Pan-India delivery via courier & freight",
-                    "Temperature-controlled packaging",
-                    "Insurance available on request",
-                    "Export (sea / air) handled on inquiry",
+                    "India delivery can use VRL or our own transport",
+                    "We also handle international export enquiries",
+                    "Share the destination so we can discuss arrangements",
                   ],
                 },
                 {
                   icon: Package,
-                  title: "Quality Assurance",
+                  title: "Order Details",
                   items: [
-                    "Lot-level quality certificate included",
-                    "Moisture & grade inspection before dispatch",
-                    "Returns accepted for quality discrepancies",
-                    "WhatsApp support 9 AM – 9 PM",
+                    "Ask us about product availability and options",
+                    "Payment method and terms are agreed per order",
+                    "Delivery timing is confirmed for your destination",
                   ],
                 },
               ].map(({ icon: Icon, title, items }) => (
@@ -233,7 +202,7 @@ export default function Wholesale() {
             <div className="border border-border bg-background px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <p className="font-serif text-lg mb-1">Ready to place a bulk order?</p>
-                <p className="text-muted-foreground text-sm">Our team responds within 2 hours on WhatsApp on business days.</p>
+                <p className="text-muted-foreground text-sm">Tell us what you need and where it should be delivered.</p>
               </div>
               <a
                 href={`https://wa.me/919562286869?text=${encodeURIComponent("Hi HIGROO SPICES! I'd like to discuss a bulk order.")}`}
