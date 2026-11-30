@@ -395,7 +395,7 @@ export function CartDrawer() {
                   />
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  After placing your order, our team will contact you within 24 hours with payment and delivery details.
+                  After placing your order, our team will contact you to confirm payment and delivery details.
                 </p>
               </div>
             </div>
