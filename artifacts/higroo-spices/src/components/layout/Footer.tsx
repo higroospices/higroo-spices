@@ -8,7 +8,7 @@ export function Footer() {
           <div className="col-span-1 md:col-span-2">
             <h3 className="font-serif text-2xl text-secondary uppercase tracking-widest mb-6 font-bold">HIGROO</h3>
             <p className="text-muted-foreground max-w-sm leading-relaxed mb-6">
-              Bridging old-world sourcing credibility with modern premium quality. Premium Indian spices straight from the lush markets of Kerala.
+              Green cardamom, Malabar black pepper and a retail cardamom tea blend, supplied from Kerala to retail, wholesale and export customers.
             </p>
           </div>
           <div>
@@ -23,7 +23,6 @@ export function Footer() {
             <h4 className="font-sans font-bold tracking-widest text-sm uppercase mb-6">Contact</h4>
             <ul className="space-y-4 text-muted-foreground">
               <li>Kerala, India</li>
-              <li>contact@higroospices.com</li>
               <li>
                 <a href="tel:+919562286869" className="hover:text-secondary transition-colors">+91 95622 86869</a>
               </li>
